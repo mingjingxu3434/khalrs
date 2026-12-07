@@ -120,62 +120,9 @@ The implementation performs:
 - normalization of common resource type labels;
 - splitting of multi-value category, keyword, author, and discipline fields.
 
-### 3.3 Dataset-specific filtering
 
-Three dataset modes are supported.
 
-#### Goodreads
-
-Keeps academic, educational, scientific, professional, and knowledge-oriented books.
-
-#### MIND-Edu
-
-Keeps records related to:
-
-- education;
-- science;
-- technology;
-- career;
-- finance;
-- health;
-- policy.
-
-Entertainment, celebrity, crime, gaming, and sports-oriented records are removed.
-
-#### DouBan-Acad
-
-Keeps books related to:
-
-- academic subjects;
-- textbooks;
-- science;
-- technology;
-- medicine;
-- economics;
-- law;
-- education;
-- social sciences.
-
-The filtering vocabulary is stored in `config.py` and can be modified without changing the processing code.
-
----
-
-## 4. 5-core interaction filtering
-
-The manuscript retains users and items with at least five interactions.
-
-The implementation performs iterative 5-core filtering:
-
-```text
-user interaction count >= 5
-item interaction count >= 5
-```
-
-The procedure is repeated until no additional user or item falls below the threshold.
-
----
-
-## 5. Chronological split
+## 4. Chronological split
 
 Interactions are sorted by timestamp separately for each user.
 
@@ -188,41 +135,6 @@ Test        latest 20%
 ```
 
 This prevents later interactions from entering the training set for the same user.
-
----
-
-
-## 6. Running the code
-
-### Goodreads
-
-```bash
-python main.py \
-  --dataset goodreads \
-  --interactions data/goodreads_interactions.csv \
-  --metadata data/goodreads_metadata.csv \
-  --output-dir processed/goodreads
-```
-
-### MIND-Edu
-
-```bash
-python main.py \
-  --dataset mind-edu \
-  --interactions data/mind_interactions.tsv \
-  --metadata data/mind_metadata.tsv \
-  --output-dir processed/mind_edu
-```
-
-### DouBan-Acad
-
-```bash
-python main.py \
-  --dataset douban-acad \
-  --interactions data/douban_interactions.csv \
-  --metadata data/douban_metadata.csv \
-  --output-dir processed/douban_acad
-```
 
 ---
 
